@@ -1,0 +1,108 @@
+@import '@styles/variable.module.scss';
+@import '@styles/mixin.module.scss';
+
+.boxImg {
+    width: 100%;
+    /* QUAN TRỌNG: Để nó co giãn theo cột Grid cha */
+    aspect-ratio: 2 / 3;
+    /* Giữ tỉ lệ khung ảnh chuẩn sách (hình chữ nhật đứng) */
+    position: relative;
+    overflow: hidden;
+    /* Bo tròn góc nếu cần */
+    border-radius: 8px;
+    /* Bo góc cho đẹp */
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* Đảm bảo ảnh không bị méo */
+        transition: transform 0.5s ease;
+        /* Hiệu ứng zoom nhẹ khi hover */
+    }
+
+    /* Hiệu ứng zoom ảnh khi hover vào khung */
+    &:hover img {
+        transform: scale(1.1);
+    }
+
+    &:hover .showImgWhenHover {
+        opacity: 1;
+    }
+
+    .showImgWhenHover {
+        opacity: 0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        transition: opacity 500ms;
+        z-index: 1;
+    }
+
+    &:hover .showFncWhenHover {
+        opacity: 1;
+        right: 10px;
+        /* Cách lề phải 10px */
+    }
+
+    .showFncWhenHover {
+        position: absolute;
+        opacity: 0;
+        bottom: 15px;
+        right: -20px;
+        /* Ban đầu ẩn sang bên phải */
+        background-color: white;
+        display: flex;
+        /* Xếp icon nằm dọc hoặc ngang tùy ý */
+        flex-direction: column;
+        /* Xếp dọc icon */
+        gap: 5px;
+        padding: 5px;
+        border-radius: 4px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        z-index: 2;
+        transition: all 300ms ease-out;
+    }
+
+    .boxIcon {
+        width: 35px;
+        height: 35px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 4px;
+        cursor: pointer;
+
+        img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        &:hover {
+            background-color: #f0f0f0;
+            color: #00CC33;
+        }
+    }
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin: 12px 0 6px 0;
+    /* Giới hạn tên sách chỉ hiện 2 dòng, nếu dài quá hiện ... */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.priceCl {
+    font-size: 15px;
+    color: #d32f2f;
+    /* Màu đỏ cho giá tiền nổi bật */
+    font-weight: 700;
+}

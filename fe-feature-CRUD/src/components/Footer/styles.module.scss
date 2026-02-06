@@ -1,0 +1,73 @@
+.footer {
+    background-color: #1a1a1a; // Màu nền tối
+    color: #b3b3b3; // Màu chữ xám nhạt
+    padding-top: 50px;
+    margin-top: auto; // QUAN TRỌNG: Giúp đẩy footer xuống đáy nếu dùng Flexbox
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 30px;
+}
+
+.column {
+    flex: 1;
+    min-width: 250px;
+
+    h3 {
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 30px;
+            height: 2px;
+            background-color: #00CC33; // Màu xanh chủ đạo
+        }
+    }
+
+    p {
+        margin-bottom: 10px;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    .highlight {
+        color: #00CC33;
+    }
+}
+
+.socials {
+    display: flex;
+    gap: 15px;
+
+    svg {
+        cursor: pointer;
+        transition: color 0.2s;
+
+        &:hover {
+            color: #00CC33;
+        }
+    }
+}
+
+.copyright {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    background-color: #111;
+    margin-top: 0;
+}
