@@ -1,0 +1,26 @@
+@import '@styles/variable.module.scss';
+@import '@styles/mixin.module.scss';
+
+.container {
+    background-image: url('https://png.pngtree.com/background/20221128/original/pngtree-book-tea-and-flower-background-picture-image_1965493.jpg');
+    height: 409px;
+    width: calc(100% / 2);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.container-timer {
+    @include flex_box_custom(center, center, 10px);
+}
+
+.title {
+    color: $fourth_color;
+    font-size: 28px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.boxBtn {
+    margin-top: 20px;
+    text-align: center;
+}

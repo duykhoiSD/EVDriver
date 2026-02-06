@@ -1,0 +1,199 @@
+.shopContainer {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+    }
+}
+
+// Sidebar
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+
+    .filterBox {
+        margin-bottom: 30px;
+
+        h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+        }
+    }
+}
+
+.searchForm {
+    display: flex;
+    gap: 5px;
+
+    input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+
+    button {
+        background: #00cc33;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 0 10px;
+        cursor: pointer;
+    }
+}
+
+.categoryList {
+    list-style: none;
+    padding: 0;
+
+    li {
+        padding: 10px;
+        cursor: pointer;
+        border-bottom: 1px dashed #eee;
+        transition: all 0.2s;
+        color: #555;
+
+        &:hover {
+            color: #00cc33;
+            padding-left: 5px;
+        }
+
+        &.active {
+            color: #00cc33;
+            font-weight: bold;
+            background-color: #f0fdf4;
+        }
+    }
+}
+
+.sortSelect {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+// Main Content
+.mainContent {
+    flex: 1;
+
+    .headerBar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+
+        h2 {
+            font-size: 20px;
+            color: #333;
+        }
+
+        span {
+            color: #888;
+            font-size: 14px;
+        }
+    }
+}
+
+.gridProduct {
+    display: grid;
+
+    // THAY ĐỔI QUAN TRỌNG TẠI ĐÂY:
+    // repeat(3, 1fr) => Chia làm 3 cột đều nhau.
+    // Vì Backend trả về 6 sách, nên 6 chia 3 = 2 hàng chuẩn đẹp.
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px; // Khoảng cách giữa các ô
+    padding-bottom: 50px;
+
+    // Responsive: Khi màn hình nhỏ lại (Tablet) thì chuyển thành 2 cột
+    @media (max-width: 992px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    // Responsive: Khi màn hình điện thoại thì chuyển thành 1 cột
+    @media (max-width: 576px) {
+        grid-template-columns: 1fr;
+    }
+
+    .productWrapper {
+        border: 1px solid #eee;
+        border-radius: 8px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        background: #fff;
+        overflow: hidden;
+
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    }
+}
+
+.product-list-container {
+    display: flex;
+    flex-wrap: wrap;
+    /* Cho phép xuống dòng */
+    gap: 20px;
+}
+
+/* Và set width cho item con */
+.product-item {
+    width: calc(33.33% - 20px);
+    /* 3 cột */
+    /* Hoặc width: 250px; flex-grow: 1; */
+}
+
+.dropdownHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+
+    span {
+        transition: transform 0.3s ease;
+        font-size: 18px;
+    }
+}
+
+.rotate {
+    transform: rotate(180deg);
+}
+
+.categoryList {
+    margin-top: 10px;
+    list-style: none;
+    padding: 0;
+    max-height: 250px; // nếu danh sách dài
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.categoryList li {
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover {
+        background-color: #f2f2f2;
+        transform: translateX(4px);
+        color: #000;
+    }
+}
+
+.active {
+    background-color: #000;
+    color: #fff;
+    font-weight: 600;
+}
